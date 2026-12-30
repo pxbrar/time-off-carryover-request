@@ -1,0 +1,65 @@
+{
+  "id": 1,
+  "name": "CarryoverRequests",
+  "businessObject": "CarryoverRequest",
+  "defaultSecurityDomains": [
+    "TimeOffCarryover"
+  ],
+  "sortConfigs": [],
+  "columns": [
+    {
+      "id": 1,
+      "name": "CarryoverRequest",
+      "order": "a",
+      "isSelfReferencing": true
+    },
+    {
+      "id": 2,
+      "name": "Worker",
+      "order": "b",
+      "field": "worker"
+    },
+    {
+      "id": 3,
+      "name": "Time Off Plan",
+      "order": "c",
+      "field": "timeOffPlan"
+    },
+    {
+      "id": 4,
+      "name": "Balance At Request",
+      "order": "d",
+      "field": "balanceAtRequest"
+    },
+    {
+      "id": 5,
+      "name": "Balance Unit",
+      "order": "e",
+      "field": "balanceUnit"
+    },
+    {
+      "id": 6,
+      "name": "Balance As Of",
+      "order": "f",
+      "field": "balanceAsOf"
+    },
+    {
+      "id": 7,
+      "name": "Requested Quantity",
+      "order": "g",
+      "field": "requestedQuantity"
+    },
+    {
+      "id": 8,
+      "name": "Plan Year End",
+      "order": "h",
+      "field": "planYearEnd"
+    },
+    {
+      "id": 9,
+      "name": "Reason",
+      "order": "i",
+      "field": "reason"
+    }
+  ]
+}

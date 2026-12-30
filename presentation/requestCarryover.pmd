@@ -1,0 +1,177 @@
+{
+  "id": "requestCarryover",
+  "securityDomains": [
+    "TimeOffCarryover"
+  ],
+  "endPoints": [
+    {
+      "name": "currentWorker",
+      "baseUrlType": "workday-common",
+      "authType": "sso",
+      "url": "workers/me",
+      "failOnStatusCodes": [
+        {
+          "code": 400
+        },
+        {
+          "code": 403
+        }
+      ]
+    },
+    {
+      "name": "getBalances",
+      "baseUrlType": "workday-absence",
+      "authType": "sso",
+      "url": "<% `balances?worker={{currentWorker.id}}` %>",
+      "failOnStatusCodes": [
+        {
+          "code": 400
+        },
+        {
+          "code": 403
+        }
+      ]
+    }
+  ],
+  "outboundData": {
+    "outboundEndPoints": [
+      {
+        "name": "storeCarryoverRequest",
+        "baseUrlType": "app",
+        "authType": "sso",
+        "url": "carryoverRequests",
+        "httpMethod": "POST",
+        "onSend": "<%
+          const selectedBalance = getBalances.data.find(balance => { balance.absencePlan.id == planWidget.value[0] });
+          let carryoverRequest = {:};
+          carryoverRequest.add('worker', {'id': currentWorker.id});
+          carryoverRequest.add('timeOffPlan', selectedBalance.absencePlan.descriptor);
+          carryoverRequest.add('timeOffPlanId', selectedBalance.absencePlan.id);
+          carryoverRequest.add('balanceAtRequest', selectedBalance.quantity);
+          carryoverRequest.add('balanceUnit', selectedBalance.unit.descriptor);
+          carryoverRequest.add('balanceAsOf', selectedBalance.effectiveDate);
+          carryoverRequest.add('requestedQuantity', requestedQuantityWidget.value);
+          carryoverRequest.add('planYearEnd', date:format(planYearEndWidget.value, 'yyyy-MM-dd'));
+          carryoverRequest.add('reason', reasonWidget.value);
+          return carryoverRequest;
+        %>",
+        "failOnStatusCodes": [
+          {
+            "code": 400
+          },
+          {
+            "code": 403
+          }
+        ]
+      },
+      {
+        "name": "submitCarryoverRequest",
+        "baseUrlType": "app",
+        "authType": "sso",
+        "url": "carryoverRequestApprovalEvents",
+        "httpMethod": "POST",
+        "onSend": "<%
+          const approvalEvent = {
+            'description': 'Time off carryover request',
+            'businessProcessTarget': {'id': storeCarryoverRequest.id}
+          };
+          return approvalEvent;
+        %>",
+        "failOnStatusCodes": [
+          {
+            "code": 400
+          },
+          {
+            "code": 403
+          }
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "title": {
+      "type": "title",
+      "id": "pageTitle",
+      "label": "Request Time Off Carryover"
+    },
+    "body": {
+      "type": "fieldSet",
+      "id": "requestFieldSet",
+      "horizontal": false,
+      "children": [
+        {
+          "type": "section",
+          "id": "balanceSection",
+          "children": [
+            {
+              "type": "readOnlyText",
+              "id": "introText",
+              "value": "Choose one of your time off plans to see its current balance, then say how much of it you are asking to carry into the next plan year."
+            },
+            {
+              "required": true,
+              "type": "instanceList",
+              "label": "Time Off Plan",
+              "id": "planWidget",
+              "displayKey": "absencePlan.descriptor",
+              "idKey": "absencePlan.id",
+              "values": "<% getBalances.data %>",
+              "onChange": "<%
+                if (!empty planWidget.value[0]) {
+                  const selectedBalance = getBalances.data.find(balance => { balance.absencePlan.id == planWidget.value[0] });
+                  currentBalanceWidget.setValue(selectedBalance.quantity);
+                  balanceUnitWidget.value = selectedBalance.unit.descriptor;
+                  balanceDateWidget.value = date:parse(selectedBalance.effectiveDate, 'yyyy-MM-dd');
+                }
+              %>"
+            },
+            {
+              "enabled": false,
+              "type": "number",
+              "label": "Current Balance",
+              "id": "currentBalanceWidget"
+            },
+            {
+              "enabled": false,
+              "type": "text",
+              "label": "Unit",
+              "id": "balanceUnitWidget"
+            },
+            {
+              "enabled": false,
+              "type": "date",
+              "label": "Balance As Of",
+              "id": "balanceDateWidget"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "id": "requestSection",
+          "children": [
+            {
+              "required": true,
+              "type": "number",
+              "label": "Amount To Carry Over",
+              "id": "requestedQuantityWidget",
+              "minimumValue": 0
+            },
+            {
+              "required": true,
+              "type": "date",
+              "label": "Plan Year Ending",
+              "id": "planYearEndWidget"
+            },
+            {
+              "required": true,
+              "type": "textArea",
+              "label": "Reason For The Request",
+              "id": "reasonWidget"
+            }
+          ]
+        }
+      ]
+    },
+    "pageType": "EDIT"
+  }
+}

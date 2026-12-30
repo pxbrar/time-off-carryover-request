@@ -1,0 +1,25 @@
+{
+  "id": 1,
+  "name": "CarryoverRequestApproval",
+  "label": "Carryover Request Approval",
+  "description": "Routes a time off carryover request to an approver, who approves or denies it",
+  "useForOrchestrate": false,
+  "allowsCancel": true,
+  "approvalStep": {
+    "pageRoute": "/requestDetails/{eventId}",
+    "actions": [
+      "APPROVE",
+      "DENY"
+    ]
+  },
+  "actionSteps": [],
+  "targetBusinessObject": "CarryoverRequest",
+  "securityDomains": [
+    "TimeOffCarryover"
+  ],
+  "details": {
+    "pageRoute": "/requestDetails/{eventId}"
+  },
+  "allowsManualSendBack": false,
+  "allowsRescind": true
+}

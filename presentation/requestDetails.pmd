@@ -1,0 +1,108 @@
+{
+  "id": "requestDetails",
+  "securityDomains": [
+    "TimeOffCarryover"
+  ],
+  "endPoints": [
+    {
+      "name": "approvalEvent",
+      "baseUrlType": "workday-bp",
+      "authType": "sso",
+      "url": "<% `events/{{queryParams.eventId}}` %>",
+      "failOnStatusCodes": [
+        {
+          "code": 400
+        },
+        {
+          "code": 403
+        }
+      ]
+    },
+    {
+      "name": "getCarryoverRequest",
+      "baseUrlType": "app",
+      "authType": "sso",
+      "url": "<% `carryoverRequests/{{approvalEvent.for.id}}` %>",
+      "httpMethod": "GET",
+      "failOnStatusCodes": [
+        {
+          "code": 400
+        },
+        {
+          "code": 403
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "title": {
+      "type": "title",
+      "id": "pageTitle",
+      "label": "Time Off Carryover Request"
+    },
+    "body": {
+      "type": "section",
+      "id": "detailsSection",
+      "horizontal": false,
+      "children": [
+        {
+          "enabled": false,
+          "type": "text",
+          "label": "Worker",
+          "id": "workerWidget",
+          "value": "<% empty getCarryoverRequest.worker.descriptor ? 'Not recorded' : getCarryoverRequest.worker.descriptor %>"
+        },
+        {
+          "enabled": false,
+          "type": "text",
+          "label": "Time Off Plan",
+          "id": "planWidget",
+          "value": "<% empty getCarryoverRequest.timeOffPlan ? 'Not recorded' : getCarryoverRequest.timeOffPlan %>"
+        },
+        {
+          "enabled": false,
+          "type": "number",
+          "label": "Balance At Request",
+          "id": "balanceAtRequestWidget",
+          "value": "<% getCarryoverRequest.balanceAtRequest %>"
+        },
+        {
+          "enabled": false,
+          "type": "text",
+          "label": "Unit",
+          "id": "balanceUnitWidget",
+          "value": "<% empty getCarryoverRequest.balanceUnit ? 'Not recorded' : getCarryoverRequest.balanceUnit %>"
+        },
+        {
+          "enabled": false,
+          "type": "date",
+          "label": "Balance As Of",
+          "id": "balanceDateWidget",
+          "value": "<% empty getCarryoverRequest.balanceAsOf ? null : getCarryoverRequest.balanceAsOf %>"
+        },
+        {
+          "enabled": false,
+          "type": "number",
+          "label": "Amount To Carry Over",
+          "id": "requestedQuantityWidget",
+          "value": "<% getCarryoverRequest.requestedQuantity %>"
+        },
+        {
+          "enabled": false,
+          "type": "date",
+          "label": "Plan Year Ending",
+          "id": "planYearEndWidget",
+          "value": "<% empty getCarryoverRequest.planYearEnd ? null : getCarryoverRequest.planYearEnd %>"
+        },
+        {
+          "enabled": false,
+          "type": "textArea",
+          "label": "Reason For The Request",
+          "id": "reasonWidget",
+          "value": "<% empty getCarryoverRequest.reason ? 'Not recorded' : getCarryoverRequest.reason %>"
+        }
+      ]
+    },
+    "pageType": "VIEW"
+  }
+}

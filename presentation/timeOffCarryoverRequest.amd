@@ -1,0 +1,38 @@
+{
+  "appProperties": [],
+  "tasks": [
+    {
+      "id": "requestCarryover",
+      "routingPattern": "/",
+      "page": {
+        "id": "requestCarryover"
+      }
+    },
+    {
+      "id": "requestDetails",
+      "routingPattern": "/requestDetails/{eventId}",
+      "page": {
+        "id": "requestDetails"
+      }
+    }
+  ],
+  "applicationId": "timeOffCarryoverRequest",
+  "dataProviders": [
+    {
+      "key": "workday-common",
+      "value": "<% apiGatewayEndpoint + '/common/v1/' %>"
+    },
+    {
+      "key": "workday-absence",
+      "value": "<% apiGatewayEndpoint + '/absenceManagement/v5/' %>"
+    },
+    {
+      "key": "workday-bp",
+      "value": "<% apiGatewayEndpoint + '/businessProcess/v1/' %>"
+    },
+    {
+      "key": "app",
+      "value": "<% apiGatewayEndpoint + '/apps/' + site.applicationId + '/v1/' %>"
+    }
+  ]
+}

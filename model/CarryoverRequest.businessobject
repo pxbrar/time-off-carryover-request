@@ -1,0 +1,104 @@
+{
+  "id": 1,
+  "name": "CarryoverRequest",
+  "label": "Carryover Request",
+  "defaultSecurityDomains": [
+    "TimeOffCarryover"
+  ],
+  "defaultCollection": {
+    "name": "carryoverRequests",
+    "label": "Carryover Requests"
+  },
+  "fields": [
+    {
+      "enableReportingFromTarget": false,
+      "secureByTarget": true,
+      "target": "WORKER",
+      "isPurgeable": false,
+      "useForDisplay": false,
+      "type": "SINGLE_INSTANCE",
+      "name": "worker",
+      "id": 1
+    },
+    {
+      "enableSearch": false,
+      "enableIndex": false,
+      "isPurgeable": false,
+      "useForDisplay": false,
+      "isReferenceId": false,
+      "label": "Time Off Plan",
+      "type": "TEXT",
+      "name": "timeOffPlan",
+      "id": 2
+    },
+    {
+      "enableSearch": false,
+      "enableIndex": false,
+      "isPurgeable": false,
+      "useForDisplay": false,
+      "isReferenceId": false,
+      "label": "Time Off Plan ID",
+      "type": "TEXT",
+      "name": "timeOffPlanId",
+      "id": 3
+    },
+    {
+      "decimals": 2,
+      "enableIndex": false,
+      "isPurgeable": false,
+      "label": "Balance At Request",
+      "type": "DECIMAL",
+      "name": "balanceAtRequest",
+      "id": 4
+    },
+    {
+      "enableSearch": false,
+      "enableIndex": false,
+      "isPurgeable": false,
+      "useForDisplay": false,
+      "isReferenceId": false,
+      "label": "Balance Unit",
+      "type": "TEXT",
+      "name": "balanceUnit",
+      "id": 5
+    },
+    {
+      "precision": "DAY",
+      "enableIndex": false,
+      "isPurgeable": false,
+      "label": "Balance As Of",
+      "type": "DATE",
+      "name": "balanceAsOf",
+      "id": 6
+    },
+    {
+      "decimals": 2,
+      "enableIndex": false,
+      "isPurgeable": false,
+      "label": "Requested Quantity",
+      "type": "DECIMAL",
+      "name": "requestedQuantity",
+      "id": 7
+    },
+    {
+      "precision": "DAY",
+      "enableIndex": false,
+      "isPurgeable": false,
+      "label": "Plan Year End",
+      "type": "DATE",
+      "name": "planYearEnd",
+      "id": 8
+    },
+    {
+      "enableSearch": false,
+      "enableIndex": false,
+      "isPurgeable": false,
+      "useForDisplay": false,
+      "isReferenceId": false,
+      "label": "Reason",
+      "type": "TEXT",
+      "name": "reason",
+      "id": 9
+    }
+  ]
+}

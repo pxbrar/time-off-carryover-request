@@ -1,0 +1,16 @@
+{
+  "title": "Time Off Carryover Request",
+  "description": "An employee picks one of their time off plans, sees its balance read from the Absence Management API, and asks to carry part of it into the next plan year. The request is saved to a business object and a business process routes it for approval.",
+  "type": "Extend App",
+  "components": [
+    "Presentation",
+    "Model",
+    "Business Process"
+  ],
+  "products": [
+    "Workday Extend",
+    "Workday Absence Management",
+    "Workday REST API"
+  ],
+  "source": "community"
+}
