@@ -1,6 +1,6 @@
 # Time off carryover request
 
-A Workday Extend app, written as source and checked with Workday's static audit tooling. It has not been deployed or run yet. The section "What is not verified" says exactly where that leaves it.
+A Workday Extend app. The source validates in Workday's App Builder with no issues and passes Workday's static audit tooling. It has not been deployed or run yet. The section "What is not verified" says exactly where that leaves it.
 
 ## What it is
 
@@ -47,6 +47,7 @@ Run on 30 December 2026, with no tenant involved.
 
 | Check | What it covers | Result |
 |---|---|---|
+| App Builder's Validate, after uploading this source as a zip to my personal developer account | Every component: app and site metadata, both pages, the task, the security domain, the business object, the business process and the report | No validation issues |
 | Arcane Auditor v2.0.0, with the rule configuration Workday's examples repository uses on pull requests | 48 rules over the `.pmd`, `.amd` and `.smd` files | No findings |
 | The examples repository's own packaging rules and metadata validator | Folder name, `example.json`, README sections, app reference ids | No findings |
 | `pmd_lint.py` from Workday's `extend-page-lint` example | 27 rules, each from a failure reproduced on a development tenant | 2 pages, no findings |
@@ -69,7 +70,6 @@ python examples/extend-page-lint/pmd_lint.py examples/time-off-carryover-request
 
 Nothing here has run. A static audit reads the files; it cannot tell whether the tenant accepts them or whether the page behaves as intended. Still to be confirmed on a development tenant:
 
-- that App Builder's validator accepts every file
 - that the balances call returns what the specification says for a real worker. The fields the page reads (`absencePlan.id`, `absencePlan.descriptor`, `quantity`, `unit.descriptor`, `effectiveDate`) were confirmed on 30 December 2026 against the response schema that Workday's Developer Agent shows for `GET absenceManagement/v5/balances`, but no call has been made
 - the events collection name, and that the approval step opens the details page
 - the security configuration
@@ -78,9 +78,9 @@ I have requested a personal development tenant through Workday's Open Access Bet
 
 ## How it was built
 
-I planned this app with an AI coding assistant (Claude) and approved the design. The assistant wrote the source, modelled file for file on Workday's `promotion-nomination` example, and ran the audit. I looked up the Absence Management endpoints, their query parameters and their security domains with Workday's Developer Agent.
+I planned this app with an AI coding assistant (Claude) and approved the design. The assistant wrote the source, modelled file for file on Workday's `promotion-nomination` example, and ran the audit. I looked up the Absence Management endpoints, their query parameters, their security domains and the balances response schema with Workday's Developer Agent, created the app in App Builder from this source and ran its validator.
 
-Still mine to do: load the source into App Builder, deploy it to a development tenant, test it and fix what the tenant rejects.
+Still mine to do: deploy it to a development tenant, test it and fix what the tenant rejects.
 
 ## Sources
 
