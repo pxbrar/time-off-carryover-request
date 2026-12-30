@@ -18,8 +18,8 @@ It follows the pattern of Workday's `promotion-nomination` community example (sa
 - `model/CarryoverRequests.report`: one row per request, for whoever administers time off.
 - `presentation/requestCarryover.pmd`: the request page (route `/`). Reads the signed-in worker and their balances, fills the read-only balance fields when a plan is picked, and on submit saves the request and starts the business process.
 - `presentation/requestDetails.pmd`: the read-only page (route `/requestDetails/{eventId}`). Loads the business process event, follows it to the saved request and displays it.
-- `presentation/timeOffCarryoverRequest.amd`: the app definition. Two routes and four data providers (`workday-common`, `workday-absence`, `workday-bp`, `app`), all built on `apiGatewayEndpoint`.
-- `presentation/timeOffCarryoverRequest.smd`: the site definition, with the SSO authentication scheme.
+- `presentation/timeoffcarryoverrequest_thdstl.amd`: the app definition. Two routes and four data providers (`workday-common`, `workday-absence`, `workday-bp`, `app`), all built on `apiGatewayEndpoint`.
+- `presentation/timeoffcarryoverrequest_thdstl.smd`: the site definition, with the SSO authentication scheme.
 
 ## How to use it
 
@@ -33,7 +33,7 @@ To test once deployed: sign in as a worker with at least one time off plan and r
 
 ## Before you deploy
 
-- **App reference id.** `timeOffCarryoverRequest` in `appManifest.json` and in the `.amd` and `.smd` files is a placeholder, because this source has not been created in App Builder yet. A real reference id is the app name, an underscore and a suffix specific to your organization. Replace the placeholder in all three files with the id App Builder gives your app. The pages themselves use `site.applicationId`.
+- **App reference id.** `timeoffcarryoverrequest_thdstl` is the id from my personal developer account: the app name, an underscore and the suffix of my organization (`thdstl`). It appears in `appManifest.json`, in the names of the `.amd` and `.smd` files and inside both. Replace it everywhere with the app name plus your own organization's suffix, which App Builder shows when you create an app. The pages themselves use `site.applicationId`.
 - **Security.** Map the `TimeOffCarryover` domain to the security groups for the employees who may submit and the approvers who decide. The signed-in worker also needs one of the domains that secure the balances endpoint, for example Self-Service: Time Off Balances.
 - **API version.** The `workday-absence` data provider in the `.amd` file points at `absenceManagement/v5`. Change it there if your tenant uses another version.
 - **Plan list.** The balances call is not filtered by category, so leave of absence types and absence tables the worker has balances for appear in the list as well. To show time off plans only, add the `category` query parameter with your tenant's Time Off category ID.
@@ -62,7 +62,7 @@ To repeat the audit, copy this folder into `examples/` in a clone of https://git
 ```
 ./scripts/install-arcane.sh
 node scripts/audit-examples.mjs --dirs examples/time-off-carryover-request
-python examples/extend-page-lint/pmd_lint.py examples/time-off-carryover-request/presentation/*.pmd --amd examples/time-off-carryover-request/presentation/timeOffCarryoverRequest.amd
+python examples/extend-page-lint/pmd_lint.py examples/time-off-carryover-request/presentation/*.pmd --amd examples/time-off-carryover-request/presentation/timeoffcarryoverrequest_thdstl.amd
 ```
 
 ## What is not verified
