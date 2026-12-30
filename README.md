@@ -10,6 +10,7 @@ It follows the pattern of Workday's `promotion-nomination` community example (sa
 
 ## What's inside
 
+- `appManifest.json`: the app's name and reference id.
 - `model/CarryoverRequest.businessobject`: the request. Worker, plan name and ID, the balance, unit and as-of date at the moment of the request, the amount asked for, the plan year end and the reason.
 - `model/CarryoverRequestApproval.businessprocess`: one approval step with Approve and Deny, targeting the business object.
 - `model/TimeOffCarryover.securitydomain`: the security domain both pages, the task, the report and the business object use.
@@ -32,7 +33,7 @@ To test once deployed: sign in as a worker with at least one time off plan and r
 
 ## Before you deploy
 
-- **App reference id.** `timeOffCarryoverRequest` in the `.amd` and `.smd` files is a placeholder, because this source has not been created in a tenant yet. Replace it with the id App Builder generates for your app. The pages themselves use `site.applicationId`.
+- **App reference id.** `timeOffCarryoverRequest` in `appManifest.json` and in the `.amd` and `.smd` files is a placeholder, because this source has not been created in App Builder yet. A real reference id is the app name, an underscore and a suffix specific to your organization. Replace the placeholder in all three files with the id App Builder gives your app. The pages themselves use `site.applicationId`.
 - **Security.** Map the `TimeOffCarryover` domain to the security groups for the employees who may submit and the approvers who decide. The signed-in worker also needs one of the domains that secure the balances endpoint, for example Self-Service: Time Off Balances.
 - **API version.** The `workday-absence` data provider in the `.amd` file points at `absenceManagement/v5`. Change it there if your tenant uses another version.
 - **Plan list.** The balances call is not filtered by category, so leave of absence types and absence tables the worker has balances for appear in the list as well. To show time off plans only, add the `category` query parameter with your tenant's Time Off category ID.
