@@ -37,6 +37,7 @@ To test once deployed: sign in as a worker with at least one time off plan and r
 - **API version.** The `workday-absence` data provider in the `.amd` file points at `absenceManagement/v5`. Change it there if your tenant uses another version.
 - **Plan list.** The balances call is not filtered by category, so leave of absence types and absence tables the worker has balances for appear in the list as well. To show time off plans only, add the `category` query parameter with your tenant's Time Off category ID.
 - **Business process events collection.** `carryoverRequestApprovalEvents` follows the naming of the business process file. Confirm the collection name App Builder shows for your business process.
+- **Workers with more than one position.** The balances response carries a `position` on each row, so a worker with several positions may get one row per position for the same plan. The page matches on the plan ID and takes the first row. Check this against a multi-position worker before relying on it.
 - **Carryover limit.** The Absence Management REST API returns balances, not a plan's carryover limit, so the app does not check the request against one. The approver makes that judgement.
 
 ## How it was checked
@@ -68,7 +69,7 @@ python examples/extend-page-lint/pmd_lint.py examples/time-off-carryover-request
 Nothing here has run. A static audit reads the files; it cannot tell whether the tenant accepts them or whether the page behaves as intended. Still to be confirmed on a development tenant:
 
 - that App Builder's validator accepts every file
-- the response fields the page reads from the balances endpoint (`absencePlan`, `quantity`, `unit`, `effectiveDate`), which are taken from Workday's published Absence Management API schema
+- that the balances call returns what the specification says for a real worker. The fields the page reads (`absencePlan.id`, `absencePlan.descriptor`, `quantity`, `unit.descriptor`, `effectiveDate`) were confirmed on 30 December 2026 against the response schema that Workday's Developer Agent shows for `GET absenceManagement/v5/balances`, but no call has been made
 - the events collection name, and that the approval step opens the details page
 - the security configuration
 
